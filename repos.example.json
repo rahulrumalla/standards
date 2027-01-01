@@ -1,0 +1,5 @@
+[
+  { "name": "my-app", "type": "node", "versions": ["22", "26"] },
+  { "name": "my-tool", "type": "python", "versions": ["3.14"] },
+  { "name": "my-pages", "type": "static" }
+]

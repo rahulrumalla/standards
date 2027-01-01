@@ -1,0 +1,11 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Our own shared workflows follow a tag that only a release moves.
+        rahulrumalla/standards/*: ref-pin
+        '*': hash-pin
+  # It asks for "$/..." to call our own workflows, which actionlint 1.7.12 rejects.
+  # Remove this once actionlint accepts it.
+  self-repository:
+    disable: true

@@ -1,0 +1,37 @@
+name: Node checks
+
+# Shared workflow. Repos call it from their own ci.yml.
+on:
+  workflow_call:
+    inputs:
+      versions:
+        description: Node versions to test, as a JSON list
+        type: string
+        required: true
+
+# Nothing by default. Each job asks for what it needs.
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        node: ${{ fromJSON(inputs.versions) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # A script that a repo doesn't have is skipped.
+      - run: npm run typecheck --if-present
+      - run: npm run lint --if-present
+      - run: npm test --if-present
+      - run: npm run build --if-present

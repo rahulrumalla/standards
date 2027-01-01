@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stops a direct push to main. The first push of a new repo is allowed.
+while read -r _ _ remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main | refs/heads/master)
+      if [ -n "$(printf %s "$remote_sha" | tr -d 0)" ]; then
+        echo "Direct pushes to ${remote_ref#refs/heads/} are not allowed. Open a pull request." >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
