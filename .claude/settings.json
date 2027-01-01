@@ -18,6 +18,8 @@
       "Bash(gh auth refresh*)",
       "Bash(gh variable *)",
       "Bash(gh workflow *)",
+      "Bash(pass-cli *)",
+      "Bash(*/pass-cli *)",
       "Bash(*standards.mjs release*)"
     ],
     "ask": [
